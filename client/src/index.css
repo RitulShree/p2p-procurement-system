@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at 20% 20%, #1e293b, #020617 70%);
+  color: #e2e8f0;
+}
+
+/* 🔲 VERY SUBTLE GRID */
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  top: 0;
+  left: 0;
+  z-index: -2;
+}
+
+/* ✨ SOFT FLOATING GLOW */
+body::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99,102,241,0.12), transparent 70%);
+  top: 30%;
+  left: 40%;
+  filter: blur(80px);
+  animation: floatGlow 14s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+/* ANIMATION (VERY SLOW) */
+@keyframes floatGlow {
+  from {
+    transform: translate(-30px, -20px);
+  }
+  to {
+    transform: translate(30px, 25px);
+  }
+}
+
+/* LAYOUT */
+.app-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* SIDEBAR BUTTONS */
+.sidebar button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: transparent;
+  border: none;
+  color: #cbd5f5;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sidebar button:hover {
+  background: rgba(99,102,241,0.12);
+  color: white;
+}
+
+/* ACTIVE */
+.sidebar button.active {
+  background: rgba(99,102,241,0.2);
+  border-left: 3px solid #6366f1;
+  color: white;
+}
+
+/* MAIN */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  margin-bottom: 20px;
+  transition: 0.2s ease;
+}
+
+/* HOVER */
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+}
+
+/* HEADINGS */
+h2 {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* FORM */
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+/* INPUT */
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  color: white;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+/* FOCUS */
+input:focus, select:focus {
+  border-color: #6366f1;
+  outline: none;
+}
+
+/* BUTTON */
+button {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #4f46e5;
+}
+
+/* LIST */
+ul {
+  list-style: none;
+}
+
+li {
+  background: rgba(255,255,255,0.04);
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+/* STATUS */
+.status-paid {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #f59e0b;
+  font-weight: bold;
+}
+/* FIX DROPDOWN VISIBILITY */
+select {
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+/* IMPORTANT: options styling */
+select option {
+  background-color: #020617; /* dark background */
+  color: white;             /* visible text */
+}
